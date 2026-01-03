@@ -1,0 +1,138 @@
+:root{
+    --card-radius: 16px;
+}
+
+body{
+    background: #fafafa;
+}
+
+.app-card{
+    border-radius: var(--card-radius);
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.06);
+    box-shadow: 0 6px 24px rgba(0,0,0,.04);
+}
+
+/* Desktop layout */
+.tabs-col{
+    min-height: 420px;
+}
+
+.tabs-list .nav-link{
+    border-radius: 12px;
+    margin-bottom: 8px;
+    text-align: left;
+    color: #111;
+    background: transparent;
+    border: 1px solid rgba(0,0,0,.06);
+}
+
+.tabs-list .nav-link.active{
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+.slider-col .slick-prev,
+.slider-col .slick-next{
+    z-index: 2;
+}
+
+.slide-card{
+    border: 1px solid rgba(0,0,0,.06);
+    border-radius: 16px;
+    padding: 22px;
+    background: #fff;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.slide-title{
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.slide-subtitle{
+    font-size: .95rem;
+    color: rgba(0,0,0,.65);
+    margin-bottom: 12px;
+}
+
+.slide-body{
+    color: rgba(0,0,0,.85);
+    line-height: 1.5;
+}
+
+/* 1:1 image box */
+.image-square{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.06);
+    background: #f3f3f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-square img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Mobile */
+.mobile-only{ display: none; }
+.desktop-only{ display: block; }
+
+@media (max-width: 991.98px){
+    .mobile-only{ display: block; }
+    .desktop-only{ display: none; }
+
+    .mobile-slide{
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid rgba(0,0,0,.06);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .mobile-slide::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.55));
+    }
+
+    .mobile-slide-content{
+        position:absolute;
+        bottom:0;
+        left:0;
+        right:0;
+        padding: 16px;
+        color:#fff;
+        z-index: 1;
+    }
+
+    .mobile-slide-content .title{
+        font-weight: 800;
+        margin: 0 0 6px 0;
+    }
+
+    .mobile-slide-content .desc{
+        margin: 0;
+        opacity: .92;
+    }
+}
+
+/* Admin */
+.admin-table th, .admin-table td{
+    vertical-align: middle;
+}
